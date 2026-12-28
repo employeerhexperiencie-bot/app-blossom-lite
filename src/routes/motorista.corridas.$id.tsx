@@ -7,6 +7,7 @@ import { corridasDisponiveis } from "@/lib/mock-data";
 import { useConect } from "@/lib/store";
 import { getNivelByViagens, progressoMock } from "@/lib/niveis";
 import { fmtBRL } from "@/lib/mock-proprietario";
+import { SeloSimulacao } from "@/components/motorista/base/SeloSimulacao";
 
 export const Route = createFileRoute("/motorista/corridas/$id")({
   head: () => ({ meta: [{ title: "Corrida em andamento — TCHI LÉVA" }] }),
@@ -88,6 +89,10 @@ function CorridaDetalhe() {
       </PageSection>
 
       <PageSection className="pt-0">
+        <SeloSimulacao
+          className="mb-3"
+          detalhe="corrida de demonstração: passageiro, trajeto e valor são de exemplo. Ligar e Segurança estão indisponíveis no protótipo."
+        />
         <div className="rounded-2xl border border-border bg-card p-4 shadow-card">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
@@ -100,15 +105,25 @@ function CorridaDetalhe() {
               </div>
             </div>
             <div className="flex gap-2">
-              <Button size="icon" variant="outline" className="rounded-xl">
-                <Phone className="h-4 w-4" />
+              <Button
+                size="icon"
+                variant="outline"
+                disabled
+                aria-label="Ligar para o passageiro: indisponível no protótipo"
+                title="Indisponível no protótipo"
+                className="h-11 w-11 rounded-xl"
+              >
+                <Phone aria-hidden="true" className="h-4 w-4" />
               </Button>
               <Button
                 size="icon"
                 variant="outline"
-                className="rounded-xl border-destructive/40 text-destructive"
+                disabled
+                aria-label="Segurança: indisponível no protótipo"
+                title="Indisponível no protótipo"
+                className="h-11 w-11 rounded-xl border-destructive/40 text-destructive"
               >
-                <ShieldAlert className="h-4 w-4" />
+                <ShieldAlert aria-hidden="true" className="h-4 w-4" />
               </Button>
             </div>
           </div>
@@ -171,7 +186,7 @@ function Ponto({ cor, label, texto }: { cor: string; label: string; texto: strin
     <div className="flex items-start gap-2">
       <MapPin className={`mt-0.5 h-4 w-4 shrink-0 ${cor}`} />
       <div className="min-w-0 text-sm">
-        <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{label}</div>
+        <div className="text-xs uppercase tracking-wider text-muted-foreground">{label}</div>
         <div className="truncate">{texto}</div>
       </div>
     </div>
@@ -181,7 +196,7 @@ function Ponto({ cor, label, texto }: { cor: string; label: string; texto: strin
 function Mini({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl bg-muted px-3 py-2">
-      <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{label}</div>
+      <div className="text-xs uppercase tracking-wider text-muted-foreground">{label}</div>
       <div className="font-display text-sm font-bold">{value}</div>
     </div>
   );

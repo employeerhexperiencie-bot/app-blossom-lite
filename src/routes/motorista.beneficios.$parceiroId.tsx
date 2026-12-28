@@ -12,6 +12,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { parceiros } from "@/lib/mock-data";
+import { SeloSimulacao } from "@/components/motorista/base/SeloSimulacao";
 
 export const Route = createFileRoute("/motorista/beneficios/$parceiroId")({
   loader: ({ params }) => {
@@ -39,9 +40,10 @@ function Detalhe() {
         <img src={p.foto} alt={p.nome} className="h-full w-full object-cover" />
         <Link
           to="/motorista/beneficios"
-          className="absolute left-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-card/90 shadow-soft backdrop-blur"
+          aria-label="Voltar para parceiros"
+          className="absolute left-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-card/90 shadow-soft backdrop-blur"
         >
-          <ArrowLeft className="h-5 w-5" />
+          <ArrowLeft aria-hidden="true" className="h-5 w-5" />
         </Link>
         <div className="absolute right-4 top-4 rounded-full bg-success px-3 py-1.5 text-sm font-bold text-success-foreground shadow-soft">
           -{p.desconto}% para motoristas TCHI LÉVA
@@ -49,6 +51,10 @@ function Detalhe() {
       </div>
 
       <div className="px-5 pt-5">
+        <SeloSimulacao
+          className="mb-4"
+          detalhe="parceiro, serviços e descontos de exemplo. Agendamento e orçamento não são enviados a uma oficina real."
+        />
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="text-xs font-semibold uppercase tracking-wider text-primary">

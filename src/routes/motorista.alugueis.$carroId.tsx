@@ -36,6 +36,7 @@ import { PixCobranca } from "@/components/proprietario/PixCobranca";
 import { useCandidatoMotorista } from "@/lib/motorista-perfil";
 import { caucaoPorNivel } from "@/lib/cobrancas";
 import { atendeRequisitos, descreverRequisitos } from "@/lib/requisitos";
+import { SeloSimulacao } from "@/components/motorista/base/SeloSimulacao";
 
 export const Route = createFileRoute("/motorista/alugueis/$carroId")({
   loader: ({ params }) => {
@@ -123,13 +124,18 @@ function CarroDetalhe() {
         <img src={c.foto} alt={c.modelo} className="h-full w-full object-cover" />
         <Link
           to="/motorista/alugueis"
-          className="absolute left-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-card/90 shadow-soft backdrop-blur"
+          aria-label="Voltar para aluguéis"
+          className="absolute left-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-card/90 shadow-soft backdrop-blur"
         >
-          <ArrowLeft className="h-5 w-5" />
+          <ArrowLeft aria-hidden="true" className="h-5 w-5" />
         </Link>
       </div>
 
       <div className="px-5 pt-5">
+        <SeloSimulacao
+          className="mb-4"
+          detalhe="carro, anúncio e proprietário de exemplo. Propostas, contratos e pagamentos ficam só neste protótipo: nada é enviado nem cobrado de verdade."
+        />
         <div className="text-xs font-semibold uppercase tracking-wider text-primary">{c.marca}</div>
         <h1 className="mt-1 font-display text-2xl font-bold">
           {c.modelo} {c.ano}
@@ -385,7 +391,7 @@ function Spec({ label, value, highlight }: { label: string; value: string; highl
     <div
       className={`rounded-2xl border p-3 ${highlight ? "border-primary/30 bg-primary/5" : "border-border bg-card"}`}
     >
-      <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{label}</div>
+      <div className="text-xs uppercase tracking-wider text-muted-foreground">{label}</div>
       <div className={`font-display text-base font-bold ${highlight ? "text-primary" : ""}`}>
         {value}
       </div>
