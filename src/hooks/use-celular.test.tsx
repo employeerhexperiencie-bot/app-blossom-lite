@@ -4,7 +4,7 @@ import { describe, it, expect, afterEach, vi } from "vitest";
 import { act, render, screen } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { hydrateRoot } from "react-dom/client";
-import { CONSULTA_CELULAR, useEhCelular } from "./use-celular";
+import { CONSULTA_CELULAR, useEhCelular, useLarguraConfirmada } from "./use-celular";
 import { simularLargura } from "@/test/largura";
 
 function Mostrar() {
@@ -89,6 +89,31 @@ describe("useEhCelular no servidor e na hidratação", () => {
     act(() => tela.mudar(641));
     expect(caixa.textContent).toBe("false");
     act(() => tela.mudar(640));
+    expect(caixa.textContent).toBe("true");
+    act(() => raiz!.unmount());
+    caixa.remove();
+  });
+});
+
+// O aviso de "só pelo celular" depende de a largura já ter sido lida.
+describe("useLarguraConfirmada", () => {
+  function Confirmada() {
+    return <output>{String(useLarguraConfirmada())}</output>;
+  }
+
+  it("no servidor vale false", () => {
+    expect(renderToString(<Confirmada />)).toContain(">false<");
+  });
+
+  it("depois de hidratar vale true", async () => {
+    const caixa = document.createElement("div");
+    caixa.innerHTML = renderToString(<Confirmada />);
+    document.body.appendChild(caixa);
+    expect(caixa.textContent).toBe("false");
+    let raiz: ReturnType<typeof hydrateRoot> | undefined;
+    await act(async () => {
+      raiz = hydrateRoot(caixa, <Confirmada />);
+    });
     expect(caixa.textContent).toBe("true");
     act(() => raiz!.unmount());
     caixa.remove();
