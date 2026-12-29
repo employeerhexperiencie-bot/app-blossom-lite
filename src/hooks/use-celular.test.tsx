@@ -2,6 +2,8 @@
 // desktop (a partir de 1024 px) ficam fora do celular.
 import { describe, it, expect, afterEach, vi } from "vitest";
 import { act, render, screen } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
+import { hydrateRoot } from "react-dom/client";
 import { CONSULTA_CELULAR, useEhCelular } from "./use-celular";
 import { simularLargura } from "@/test/largura";
 
@@ -41,5 +43,54 @@ describe("useEhCelular", () => {
     expect(screen.getByTestId("c")).toHaveTextContent("true");
     unmount();
     expect(tela.ouvintes.size).toBe(0);
+  });
+});
+
+// Servidor e hidratação: começa bloqueado e só libera depois de ler a largura real.
+describe("useEhCelular no servidor e na hidratação", () => {
+  it.each([360, 640, 641, 1024])(
+    "%i px: o HTML do servidor sai com false (bloqueado)",
+    (largura) => {
+      simularLargura(largura);
+      expect(renderToString(<Mostrar />)).toContain(">false<");
+    },
+  );
+
+  it.each([
+    [640, "true"],
+    [641, "false"],
+    [1024, "false"],
+  ])("%i px: depois de hidratar, vale %s", async (largura, esperado) => {
+    simularLargura(largura);
+    const html = renderToString(<Mostrar />);
+    const caixa = document.createElement("div");
+    caixa.innerHTML = html;
+    document.body.appendChild(caixa);
+    expect(caixa.textContent).toBe("false"); // antes da hidratação: bloqueado
+    let raiz: ReturnType<typeof hydrateRoot> | undefined;
+    await act(async () => {
+      raiz = hydrateRoot(caixa, <Mostrar />);
+    });
+    expect(caixa.textContent).toBe(esperado);
+    act(() => raiz!.unmount());
+    caixa.remove();
+  });
+
+  it("depois de hidratar a 640 px, passar a 641 px bloqueia de novo", async () => {
+    const tela = simularLargura(640);
+    const caixa = document.createElement("div");
+    caixa.innerHTML = renderToString(<Mostrar />);
+    document.body.appendChild(caixa);
+    let raiz: ReturnType<typeof hydrateRoot> | undefined;
+    await act(async () => {
+      raiz = hydrateRoot(caixa, <Mostrar />);
+    });
+    expect(caixa.textContent).toBe("true");
+    act(() => tela.mudar(641));
+    expect(caixa.textContent).toBe("false");
+    act(() => tela.mudar(640));
+    expect(caixa.textContent).toBe("true");
+    act(() => raiz!.unmount());
+    caixa.remove();
   });
 });
