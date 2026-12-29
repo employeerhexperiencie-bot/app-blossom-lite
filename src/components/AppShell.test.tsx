@@ -11,6 +11,8 @@ import {
 import { Circle } from "lucide-react";
 import { AppShell, type Tab } from "./AppShell";
 import { abaAtivaMotorista } from "@/lib/area-da-rota";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 const abasMotorista: Tab[] = [
   { to: "/motorista", label: "Início", icon: Circle },
@@ -115,5 +117,45 @@ describe("AppShell: tamanho dos rótulos das abas", () => {
       expect(c).toContain("text-[11px]");
       expect(c).not.toMatch(/(^|\s)text-xs(\s|$)/);
     }
+  });
+});
+
+// T1.1 — cada um dos cinco perfis não motoristas usa o AppShell sem a opção
+// rotuloAbas, portanto com o padrão de 11 px; só o motorista usa "legivel".
+describe("AppShell: perfis e tamanho dos rótulos", () => {
+  const pasta = join(process.cwd(), "src", "routes");
+  const outrosPerfis = ["proprietario", "oficina", "loja", "passageiro", "admin"];
+
+  function abasDoLayout(perfil: string): Tab[] {
+    const fonte = readFileSync(join(pasta, `${perfil}.tsx`), "utf8");
+    return [...fonte.matchAll(/\{ to: "([^"]+)", label: "([^"]+)"/g)].map((m) => ({
+      to: m[1],
+      label: m[2],
+      icon: Circle,
+    }));
+  }
+
+  it.each(outrosPerfis)("%s: o layout usa o AppShell sem rotuloAbas", (perfil) => {
+    const fonte = readFileSync(join(pasta, `${perfil}.tsx`), "utf8");
+    expect(fonte).toContain("<AppShell");
+    expect(fonte).not.toContain("rotuloAbas");
+  });
+
+  it.each(outrosPerfis)("%s: as abas do perfil renderizam com 11 px", async (perfil) => {
+    const abas = abasDoLayout(perfil);
+    expect(abas.length).toBeGreaterThanOrEqual(4);
+    montar(abas[0].to, abas, {});
+    await screen.findAllByRole("link");
+    const links = screen.getAllByRole("link");
+    expect(links).toHaveLength(abas.length);
+    for (const l of links) {
+      expect(l.className).toContain("text-[11px]");
+      expect(l.className).not.toMatch(/(^|\s)text-xs(\s|$)/);
+    }
+  });
+
+  it('motorista: o layout passa rotuloAbas="legivel"', () => {
+    const fonte = readFileSync(join(pasta, "motorista.tsx"), "utf8");
+    expect(fonte).toContain('rotuloAbas="legivel"');
   });
 });

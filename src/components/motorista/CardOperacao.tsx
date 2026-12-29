@@ -28,8 +28,8 @@ export function CardOperacao() {
 
 function Item({ icon: Icon, label, value, tint }: { icon: typeof Gift; label: string; value: string; tint: string }) {
   return (
-    <div className="rounded-2xl bg-muted px-3 py-2.5">
-      <div className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-muted-foreground">
+    <div className="rounded-2xl bg-muted px-2.5 py-2.5 sm:px-3">
+      <div className="flex items-center gap-1 text-xs text-muted-foreground sm:gap-1.5 sm:uppercase sm:tracking-wider">
         <Icon className="h-3.5 w-3.5" /> {label}
       </div>
       <div className={`font-display text-base font-black ${tint}`}>{value}</div>
