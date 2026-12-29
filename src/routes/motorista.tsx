@@ -27,6 +27,7 @@ function MotoristaLayout() {
       title={`Olá, ${nome.split(" ")[0]}`}
       tabs={tabs}
       abaAtiva={abaAtivaMotorista(pathname)}
+      rotuloAbas="legivel"
       right={
         <div className="flex shrink-0 items-center gap-2">
           <NivelBadge nivel={nivel} size="sm" />

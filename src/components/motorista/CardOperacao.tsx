@@ -19,7 +19,7 @@ export function CardOperacao() {
         <Item icon={PiggyBank} label="Economia na taxa" value={fmtBRL(op.economiaTaxa)} tint="text-success" />
       </div>
 
-      <div className="mt-3 rounded-xl bg-muted px-3 py-2 text-[11px] text-muted-foreground">
+      <div className="mt-3 rounded-xl bg-muted px-3 py-2 text-xs text-muted-foreground">
         Margem de {Math.round(op.margem * 100)}% · custo por km {fmtBRL(op.custoPorKm)} · lucro por hora {fmtBRL(op.lucroPorHora)}
       </div>
     </Link>
@@ -28,11 +28,11 @@ export function CardOperacao() {
 
 function Item({ icon: Icon, label, value, tint }: { icon: typeof Gift; label: string; value: string; tint: string }) {
   return (
-    <div className="rounded-2xl bg-muted px-3 py-2.5">
-      <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-muted-foreground">
-        <Icon className="h-3.5 w-3.5" /> {label}
+    <div className="rounded-2xl bg-muted px-2.5 py-2.5 sm:px-3">
+      <div className="flex items-start gap-1 text-xs text-muted-foreground sm:gap-1.5 sm:uppercase sm:tracking-wider">
+        <Icon className="mt-px h-3.5 w-3.5 shrink-0" /> {label}
       </div>
-      <div className={`font-display text-base font-black ${tint}`}>{value}</div>
+      <div className={`whitespace-nowrap font-display text-base font-black ${tint}`}>{value}</div>
     </div>
   );
 }

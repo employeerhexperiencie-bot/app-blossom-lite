@@ -11,6 +11,7 @@ export function AppShell({
   children,
   right,
   abaAtiva,
+  rotuloAbas = "padrao",
 }: {
   title: string;
   tabs: Tab[];
@@ -18,6 +19,8 @@ export function AppShell({
   right?: ReactNode;
   /** Caminho da aba acesa, decidido pelo perfil (null: nenhuma). Sem ele, vale o prefixo da rota. */
   abaAtiva?: string | null;
+  /** Tamanho dos rótulos das abas: "padrao" (11 px, como antes) ou "legivel" (12 px). */
+  rotuloAbas?: "padrao" | "legivel";
 }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
@@ -57,7 +60,9 @@ export function AppShell({
               <li key={t.to}>
                 <Link
                   to={t.to}
-                  className={`relative flex flex-col items-center gap-0.5 py-3 text-[11px] font-semibold transition-colors ${
+                  className={`relative flex flex-col items-center gap-0.5 py-3 ${
+                    rotuloAbas === "legivel" ? "text-xs" : "text-[11px]"
+                  } font-semibold transition-colors ${
                     active ? "text-primary" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
