@@ -1,0 +1,5 @@
+normal R$ 110,70 1l precisa 87 cabe 119 | R$ 211,40 1l precisa 87 cabe 119 | R$ 34,60 1l precisa 76 cabe 119 | R$ 3,00 1l precisa 66 cabe 119 | char entre R$ e número: 32
+A110 R$ 110,70 1l precisa 96 cabe 113 | R$ 211,40 1l precisa 96 cabe 113 | R$ 34,60 1l precisa 84 cabe 113 | R$ 3,00 1l precisa 72 cabe 113 | char entre R$ e número: 32
+A125 R$ 110,70 1l precisa 109 cabe 104 | R$ 211,40 1l precisa 109 cabe 104 | R$ 34,60 1l precisa 96 cabe 104 | R$ 3,00 1l precisa 82 cabe 104 | char entre R$ e número: 32
+B110 R$ 110,70 1l precisa 96 cabe 119 | R$ 211,40 1l precisa 96 cabe 119 | R$ 34,60 1l precisa 84 cabe 119 | R$ 3,00 1l precisa 72 cabe 119 | char entre R$ e número: 32
+B125 R$ 110,70 1l precisa 109 cabe 119 | R$ 211,40 1l precisa 109 cabe 119 | R$ 34,60 1l precisa 96 cabe 119 | R$ 3,00 1l precisa 82 cabe 119 | char entre R$ e número: 32
