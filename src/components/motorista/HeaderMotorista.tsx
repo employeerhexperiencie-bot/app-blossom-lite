@@ -32,7 +32,11 @@ export function HeaderMotorista() {
   return (
     <div className="rounded-3xl border border-border bg-card p-3.5 shadow-card">
       <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
-        <Link to="/motorista/clube" className="relative shrink-0">
+        <Link
+          to="/motorista/clube"
+          aria-label={`Ver meu nível no Clube (nível atual: ${nivel.nome})`}
+          className="relative shrink-0"
+        >
           <div
             className="grid h-14 w-14 place-items-center overflow-hidden rounded-2xl ring-2 ring-white/15"
             style={{ backgroundImage: nivel.gradient }}

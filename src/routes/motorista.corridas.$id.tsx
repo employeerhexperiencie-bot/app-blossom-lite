@@ -7,6 +7,7 @@ import { corridasDisponiveis } from "@/lib/mock-data";
 import { useConect } from "@/lib/store";
 import { getNivelByViagens, progressoMock } from "@/lib/niveis";
 import { fmtBRL } from "@/lib/mock-proprietario";
+import { SeloSimulacao } from "@/components/motorista/base/SeloSimulacao";
 
 export const Route = createFileRoute("/motorista/corridas/$id")({
   head: () => ({ meta: [{ title: "Corrida em andamento — TCHI LÉVA" }] }),
@@ -27,6 +28,8 @@ function CorridaDetalhe() {
   const iniciarViagem = useConect((s) => s.iniciarViagem);
   // A corrida pode ser um pedido de passageiro do app ou uma das corridas de exemplo.
   const corrida = pedidos.find((p) => p.id === id) ?? corridasDisponiveis.find((c) => c.id === id);
+  // Só para o aviso de simulação: diz de onde vieram os dados mostrados na tela.
+  const pedidoDoApp = pedidos.some((p) => p.id === id);
   const finalizar = useConect((s) => s.finalizarCorrida);
   const cancelar = useConect((s) => s.cancelarCorrida);
   const [fase, setFase] = useState<Fase>("a-caminho");
@@ -49,6 +52,10 @@ function CorridaDetalhe() {
   if (fase === "finalizada") {
     return (
       <PageSection>
+        <SeloSimulacao
+          className="mb-3"
+          detalhe="pagamento e ganhos simulados: nenhum valor foi cobrado do passageiro nem pago a você de verdade."
+        />
         <div className="rounded-2xl border border-success/40 bg-success/10 p-6 text-center">
           <div className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-success/20 text-success">
             <CheckCircle2 className="h-7 w-7" />
@@ -88,6 +95,14 @@ function CorridaDetalhe() {
       </PageSection>
 
       <PageSection className="pt-0">
+        <SeloSimulacao
+          className="mb-3"
+          detalhe={
+            pedidoDoApp
+              ? "pedido feito no perfil passageiro deste protótipo. Origem e destino foram informados no pedido, e o nome, na tela de entrada do perfil; em branco, origem vira “Minha localização” e nome vira “Passageiro”. A nota é um valor fixo; distância, tempo e valor são estimativas simuladas. Nenhum passageiro real foi chamado, e Ligar e Segurança estão indisponíveis no protótipo."
+              : "corrida fixa de demonstração: passageiro, nota, trajeto e valor são dados de exemplo. Ligar e Segurança estão indisponíveis no protótipo."
+          }
+        />
         <div className="rounded-2xl border border-border bg-card p-4 shadow-card">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
@@ -100,15 +115,25 @@ function CorridaDetalhe() {
               </div>
             </div>
             <div className="flex gap-2">
-              <Button size="icon" variant="outline" className="rounded-xl">
-                <Phone className="h-4 w-4" />
+              <Button
+                size="icon"
+                variant="outline"
+                disabled
+                aria-label="Ligar para o passageiro: indisponível no protótipo"
+                title="Indisponível no protótipo"
+                className="h-11 w-11 rounded-xl"
+              >
+                <Phone aria-hidden="true" className="h-4 w-4" />
               </Button>
               <Button
                 size="icon"
                 variant="outline"
-                className="rounded-xl border-destructive/40 text-destructive"
+                disabled
+                aria-label="Segurança: indisponível no protótipo"
+                title="Indisponível no protótipo"
+                className="h-11 w-11 rounded-xl border-destructive/40 text-destructive"
               >
-                <ShieldAlert className="h-4 w-4" />
+                <ShieldAlert aria-hidden="true" className="h-4 w-4" />
               </Button>
             </div>
           </div>
@@ -171,7 +196,7 @@ function Ponto({ cor, label, texto }: { cor: string; label: string; texto: strin
     <div className="flex items-start gap-2">
       <MapPin className={`mt-0.5 h-4 w-4 shrink-0 ${cor}`} />
       <div className="min-w-0 text-sm">
-        <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{label}</div>
+        <div className="text-xs uppercase tracking-wider text-muted-foreground">{label}</div>
         <div className="truncate">{texto}</div>
       </div>
     </div>
@@ -181,7 +206,7 @@ function Ponto({ cor, label, texto }: { cor: string; label: string; texto: strin
 function Mini({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl bg-muted px-3 py-2">
-      <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{label}</div>
+      <div className="text-xs uppercase tracking-wider text-muted-foreground">{label}</div>
       <div className="font-display text-sm font-bold">{value}</div>
     </div>
   );
