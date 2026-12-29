@@ -7,6 +7,7 @@ import {
   ROTA_DA_AREA,
   abaAtivaMotorista,
   classificarRota,
+  telaCheiaMotorista,
 } from "./area-da-rota";
 
 const PASTA_ROTAS = join(process.cwd(), "src", "routes");
@@ -121,5 +122,34 @@ describe("tela Veículo", () => {
       "/motorista/orcamentos",
     ]);
     for (const d of destinos) expect(CLASSIFICACAO_ROTAS_MOTORISTA[d]).toBeDefined();
+  });
+});
+
+// T4-A — operações em tela cheia: nesta rodada só o check-in (AR3: mora na Rodar).
+describe("tela cheia (T4-A)", () => {
+  it("só o check-in é tela cheia no mapa", () => {
+    const cheias = Object.entries(CLASSIFICACAO_ROTAS_MOTORISTA)
+      .filter(([, c]) => c.telaCheia === true)
+      .map(([r]) => r);
+    expect(cheias).toEqual(["/motorista/checkin"]);
+  });
+
+  it("o check-in continua na área Rodar", () => {
+    expect(classificarRota("/motorista/checkin")).toEqual({ area: "rodar", telaCheia: true });
+    expect(abaAtivaMotorista("/motorista/checkin")).toBe("/motorista/rodar");
+  });
+
+  it.each([
+    ["/motorista/checkin", true],
+    ["/motorista/checkin/", true],
+    ["/motorista", false],
+    ["/motorista/rodar", false],
+    ["/motorista/corridas", false],
+    ["/motorista/corridas/co1", false],
+    ["/motorista/vistoria", false],
+    ["/motorista/nao-existe", false],
+    ["/loja/catalogo", false],
+  ])("%s → tela cheia %s", (rota, esperado) => {
+    expect(telaCheiaMotorista(rota)).toBe(esperado);
   });
 });

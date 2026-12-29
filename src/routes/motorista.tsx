@@ -4,7 +4,7 @@ import { AppShell, type Tab } from "@/components/AppShell";
 import { useConect } from "@/lib/store";
 import { NivelBadge } from "@/components/nivel/NivelBadge";
 import { getNivelByViagens, progressoMock } from "@/lib/niveis";
-import { abaAtivaMotorista } from "@/lib/area-da-rota";
+import { abaAtivaMotorista, telaCheiaMotorista } from "@/lib/area-da-rota";
 
 export const Route = createFileRoute("/motorista")({
   component: MotoristaLayout,
@@ -28,6 +28,7 @@ function MotoristaLayout() {
       tabs={tabs}
       abaAtiva={abaAtivaMotorista(pathname)}
       rotuloAbas="legivel"
+      telaCheiaNoCelular={telaCheiaMotorista(pathname)}
       right={
         <div className="flex shrink-0 items-center gap-2">
           <NivelBadge nivel={nivel} size="sm" />
