@@ -70,10 +70,10 @@ export function ResumoFimDoDia() {
       </div>
 
       <div className="grid grid-cols-2 gap-2">
-        <button onClick={reabrir} className="rounded-xl gradient-primary py-2.5 text-sm font-black uppercase tracking-wider text-primary-foreground shadow-glow">
+        <button onClick={reabrir} className="flex min-h-11 items-center justify-center rounded-xl gradient-primary py-2.5 text-sm font-black uppercase tracking-wider text-primary-foreground shadow-glow">
           Voltar ao início
         </button>
-        <Link to="/motorista/operacao" className="rounded-xl border border-border bg-muted py-2.5 text-center text-sm font-black uppercase tracking-wider">
+        <Link to="/motorista/operacao" className="flex min-h-11 items-center justify-center rounded-xl border border-border bg-muted py-2.5 text-center text-sm font-black uppercase tracking-wider">
           Ver detalhes do dia
         </Link>
       </div>
