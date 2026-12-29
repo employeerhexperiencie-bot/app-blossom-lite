@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Camera, CheckCircle2, Loader2, ShieldCheck, Sparkles } from "lucide-react";
+import { Camera, CheckCircle2, Loader2, ShieldCheck, Smartphone, Sparkles } from "lucide-react";
 import { PageSection } from "@/components/AppShell";
 import { Button } from "@/components/ui/button";
 import { useConect, checkinCompleto, checkinValido } from "@/lib/store";
@@ -8,6 +8,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { MOTORISTA_LOGADO_ID } from "@/lib/mock-proprietario";
 import { useCarro, useProprietario } from "@/lib/store-proprietario";
+import { BotaoVoltar } from "@/components/motorista/BotaoVoltar";
+import { useEhDesktop } from "@/hooks/use-desktop";
 
 export const Route = createFileRoute("/motorista/checkin")({
   head: () => ({ meta: [{ title: "Check-in diário — Motorista | TCHI LÉVA" }] }),
@@ -27,6 +29,8 @@ function Checkin() {
   const iniciar = useConect((s) => s.iniciarCheckin);
   const marcar = useConect((s) => s.marcarFoto);
   const finalizarCheckin = useConect((s) => s.finalizarCheckin);
+  // D12: o check-in é exclusivo do celular. No desktop a tela fica só para consulta.
+  const desktop = useEhDesktop();
   // Com carro alugado pelo app, o km do painel informado no check-in atualiza o Passaporte do carro do dono.
   const contratoAtivo = useProprietario((s) =>
     s.contratos.find((c) => c.motoristaId === MOTORISTA_LOGADO_ID && c.status === "ativo"),
@@ -61,6 +65,7 @@ function Checkin() {
   return (
     <>
       <PageSection>
+        <BotaoVoltar className="mb-2" />
         <div className="rounded-2xl border border-border bg-card p-4 shadow-card">
           <div className="flex items-center gap-3">
             <div className="grid h-10 w-10 place-items-center rounded-xl bg-primary/10 text-primary">
@@ -74,6 +79,14 @@ function Checkin() {
             </div>
           </div>
         </div>
+        {desktop && (
+          <div className="mt-3 flex items-center gap-3 rounded-2xl border border-primary/30 bg-primary/5 p-4">
+            <Smartphone aria-hidden="true" className="h-5 w-5 shrink-0 text-primary" />
+            <p className="text-sm">
+              O check-in é feito só pelo celular. Abra o TCHI LÉVA no celular para fazê-lo.
+            </p>
+          </div>
+        )}
       </PageSection>
 
       <PageSection className="pt-0">
@@ -84,12 +97,12 @@ function Checkin() {
               <button
                 key={p.key}
                 onClick={() => marcar(p.key)}
-                disabled={feito || checkin?.iaStatus === "analisando" || valido}
+                disabled={feito || checkin?.iaStatus === "analisando" || valido || desktop}
                 className={`grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border p-4 text-left shadow-card transition-all ${
                   feito
                     ? "border-success/40 bg-success/5"
                     : "border-border bg-card hover:border-primary/40"
-                }`}
+                }${desktop ? " opacity-60" : ""}`}
               >
                 <div
                   className={`grid h-11 w-11 place-items-center rounded-xl ${feito ? "bg-success/15 text-success" : "bg-accent text-accent-foreground"}`}
@@ -143,30 +156,36 @@ function Checkin() {
               inputMode="numeric"
               value={km}
               onChange={(e) => setKm(e.target.value)}
+              disabled={desktop}
               placeholder={`Último registrado: ${carroAlugado.km.toLocaleString("pt-BR")} km`}
             />
             {kmInvalido ? (
-              <p className="mt-1 text-[11px] text-destructive">
+              <p className="mt-1 text-xs text-destructive">
                 O km não pode ser menor que o último registrado.
               </p>
             ) : (
-              <p className="mt-1 text-[11px] text-muted-foreground">
+              <p className="mt-1 text-xs text-muted-foreground">
                 Vai para o proprietário e mantém a manutenção do carro em dia.
               </p>
             )}
           </div>
         )}
-        {checkin?.iaStatus === "pendente" && (
+      </PageSection>
+
+      {checkin?.iaStatus === "pendente" && (
+        // No celular o botão principal fica preso ao rodapé, ao alcance do polegar e acima da
+        // área segura do aparelho. No desktop ele volta ao fluxo normal, acima das abas.
+        <div className="sticky bottom-0 z-10 border-t border-border bg-background/95 px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] backdrop-blur lg:static lg:border-0 lg:bg-transparent lg:pt-0 lg:pb-5 lg:backdrop-blur-none">
           <Button
             onClick={finalizar}
-            disabled={!completo || kmInvalido}
+            disabled={!completo || kmInvalido || desktop}
             size="lg"
-            className="w-full rounded-xl gradient-primary text-primary-foreground shadow-glow"
+            className="h-12 w-full rounded-xl gradient-primary text-primary-foreground shadow-glow"
           >
             {completo ? "Enviar para validação" : "Complete as 4 fotos"}
           </Button>
-        )}
-      </PageSection>
+        </div>
+      )}
     </>
   );
 }
