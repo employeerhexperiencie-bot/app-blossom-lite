@@ -6,6 +6,7 @@ import { FiltroBar } from "@/components/FiltroBar";
 import { CardMeuVeiculo } from "@/components/motorista/CardMeuVeiculo";
 import { custosDoDia, fmtBRL, historicoFinanceiro, operacaoDia, operacaoMes, veiculoDoMotorista } from "@/lib/mock-operacao";
 import { fmtData } from "@/lib/mock-proprietario";
+import { BotaoVoltar } from "@/components/motorista/BotaoVoltar";
 
 export const Route = createFileRoute("/motorista/operacao")({
   head: () => ({
@@ -44,6 +45,7 @@ function Operacao() {
   return (
     <>
       <PageSection>
+        <BotaoVoltar className="mb-2" />
         <div className="flex gap-2">
           {(["dia", "mes"] as Periodo[]).map((p) => (
             <button

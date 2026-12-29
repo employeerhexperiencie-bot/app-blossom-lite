@@ -4,6 +4,7 @@ import { Search, Star } from "lucide-react";
 import { PageSection } from "@/components/AppShell";
 import { Input } from "@/components/ui/input";
 import { parceiros, type Parceiro } from "@/lib/mock-data";
+import { BotaoVoltar } from "@/components/motorista/BotaoVoltar";
 
 export const Route = createFileRoute("/motorista/beneficios/")({
   head: () => ({ meta: [{ title: "Benefícios — TCHI LÉVA" }] }),
@@ -30,6 +31,7 @@ function Beneficios() {
   return (
     <>
       <PageSection>
+        <BotaoVoltar className="mb-2" />
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input

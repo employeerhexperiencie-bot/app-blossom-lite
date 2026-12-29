@@ -11,6 +11,7 @@ import { useConect } from "@/lib/store";
 import { useOficina } from "@/lib/store-oficina";
 import { statusOSInfo, type OrdemServico } from "@/lib/mock-oficina";
 import { fmtBRL } from "@/lib/mock-proprietario";
+import { BotaoVoltar } from "@/components/motorista/BotaoVoltar";
 
 export const Route = createFileRoute("/motorista/orcamentos")({
   head: () => ({ meta: [{ title: "Orçamentos — Motorista | TCHI LÉVA" }] }),
@@ -55,6 +56,7 @@ function Orcamentos() {
   return (
     <>
       <PageSection>
+        <BotaoVoltar className="mb-2" />
         <div className="rounded-2xl border border-border bg-card p-4 shadow-card">
           <div className="flex items-center gap-3">
             <div className="grid h-10 w-10 place-items-center rounded-xl bg-primary/10 text-primary">
