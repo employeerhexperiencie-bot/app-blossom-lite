@@ -13,13 +13,13 @@ function assinar(avisar: () => void) {
 }
 
 /**
- * true na tela de celular. No servidor, e na hidratação, vale true; logo depois o navegador
- * passa o valor real. Antes da hidratação nenhum botão funciona, então não há janela para operar.
+ * true na tela de celular. No servidor, e na hidratação, vale false (bloqueado); só depois que o
+ * navegador lê a largura real, e ela está dentro de 640 px, passa a true.
  */
 export function useEhCelular(): boolean {
   return useSyncExternalStore(
     assinar,
     () => window.matchMedia(CONSULTA_CELULAR).matches,
-    () => true,
+    () => false,
   );
 }
