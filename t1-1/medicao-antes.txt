@@ -1,0 +1,14 @@
+antes celular motorista url=/motorista abas: Início=11px 78x63 | Rodar=11px 78x63 | Veículo=11px 78x63 | Clube=11px 78x63 | Perfil=11px 78x63
+antes celular cartão Ganhos alvo=350x253: Ganhos=14px | Lucro estimado=10px | R$ 110,70=16px | Gastos estimados=10px | R$ 211,40=16px | Cashback=10px | R$ 34,60=16px | Economia na taxa=10px | R$ 3,00=16px | Margem de=11px | 39=11px | % · custo por km=11px | R$ 1,26=11px | · lucro por hora=11px | R$ 14,76=11px
+antes celular proprietario url=/proprietario abas: Início=11px 78x63 | Frota=11px 78x63 | Contratos=11px 78x63 | Financeiro=11px 78x63 | Perfil=11px 78x63
+antes celular oficina url=/oficina abas: Hoje=11px 78x63 | Agenda=11px 78x63 | Serviços=11px 78x63 | Financeiro=11px 78x63 | Perfil=11px 78x63
+antes celular loja url=/loja abas: Home=11px 78x63 | Negócio=11px 78x63 | Catálogo=11px 78x63 | Estoque=11px 78x63 | Pedidos=11px 78x63
+antes celular passageiro url=/passageiro abas: Início=11px 98x63 | Cashback=11px 98x63 | Lojas=11px 98x63 | Perfil=11px 98x63
+antes celular admin url=/admin abas: KPIs=11px 98x63 | Moderação=11px 98x63 | Financeiro=11px 98x63 | Parceiros=11px 98x63
+antes desktop motorista url=/motorista abas: Início=11px 128x63 | Rodar=11px 128x63 | Veículo=11px 128x63 | Clube=11px 128x63 | Perfil=11px 128x63
+antes desktop cartão Ganhos alvo=600x237: Ganhos=14px | Lucro estimado=10px | R$ 110,70=16px | Gastos estimados=10px | R$ 211,40=16px | Cashback=10px | R$ 34,60=16px | Economia na taxa=10px | R$ 3,00=16px | Margem de=11px | 39=11px | % · custo por km=11px | R$ 1,26=11px | · lucro por hora=11px | R$ 14,76=11px
+antes desktop proprietario url=/proprietario abas: Início=11px 128x63 | Frota=11px 128x63 | Contratos=11px 128x63 | Financeiro=11px 128x63 | Perfil=11px 128x63
+antes desktop oficina url=/oficina abas: Hoje=11px 128x63 | Agenda=11px 128x63 | Serviços=11px 128x63 | Financeiro=11px 128x63 | Perfil=11px 128x63
+antes desktop loja url=/loja abas: Home=11px 128x63 | Negócio=11px 128x63 | Catálogo=11px 128x63 | Estoque=11px 128x63 | Pedidos=11px 128x63
+antes desktop passageiro url=/passageiro abas: Início=11px 160x63 | Cashback=11px 160x63 | Lojas=11px 160x63 | Perfil=11px 160x63
+antes desktop admin url=/admin abas: KPIs=11px 160x63 | Moderação=11px 160x63 | Financeiro=11px 160x63 | Parceiros=11px 160x63
