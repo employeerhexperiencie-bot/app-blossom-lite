@@ -99,8 +99,8 @@ function CorridaDetalhe() {
           className="mb-3"
           detalhe={
             pedidoDoApp
-              ? "pedido feito no perfil passageiro deste protótipo: origem, destino e nome vêm do que foi informado lá (campos deixados em branco usam um valor padrão). Distância, tempo e valor são estimativas simuladas, e nenhum passageiro real foi chamado. Ligar e Segurança estão indisponíveis no protótipo."
-              : "corrida fixa de demonstração: passageiro, trajeto e valor são dados de exemplo. Ligar e Segurança estão indisponíveis no protótipo."
+              ? "pedido feito no perfil passageiro deste protótipo. Origem e destino foram informados no pedido, e o nome, na tela de entrada do perfil; em branco, origem vira “Minha localização” e nome vira “Passageiro”. A nota é um valor fixo; distância, tempo e valor são estimativas simuladas. Nenhum passageiro real foi chamado, e Ligar e Segurança estão indisponíveis no protótipo."
+              : "corrida fixa de demonstração: passageiro, nota, trajeto e valor são dados de exemplo. Ligar e Segurança estão indisponíveis no protótipo."
           }
         />
         <div className="rounded-2xl border border-border bg-card p-4 shadow-card">
