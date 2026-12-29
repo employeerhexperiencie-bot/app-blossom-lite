@@ -35,6 +35,7 @@ import { Route as MotoristaOperacaoRouteImport } from './routes/motorista.operac
 import { Route as MotoristaOrcamentosRouteImport } from './routes/motorista.orcamentos'
 import { Route as MotoristaPerfilRouteImport } from './routes/motorista.perfil'
 import { Route as MotoristaRodarRouteImport } from './routes/motorista.rodar'
+import { Route as MotoristaVeiculoRouteImport } from './routes/motorista.veiculo'
 import { Route as MotoristaVistoriaRouteImport } from './routes/motorista.vistoria'
 import { Route as OficinaIndexRouteImport } from './routes/oficina.index'
 import { Route as OficinaAgendaRouteImport } from './routes/oficina.agenda'
@@ -200,6 +201,11 @@ const MotoristaPerfilRoute = MotoristaPerfilRouteImport.update({
 const MotoristaRodarRoute = MotoristaRodarRouteImport.update({
   id: '/rodar',
   path: '/rodar',
+  getParentRoute: () => MotoristaRoute,
+} as any)
+const MotoristaVeiculoRoute = MotoristaVeiculoRouteImport.update({
+  id: '/veiculo',
+  path: '/veiculo',
   getParentRoute: () => MotoristaRoute,
 } as any)
 const MotoristaVistoriaRoute = MotoristaVistoriaRouteImport.update({
@@ -417,6 +423,7 @@ export interface FileRoutesByFullPath {
   '/motorista/orcamentos': typeof MotoristaOrcamentosRoute
   '/motorista/perfil': typeof MotoristaPerfilRoute
   '/motorista/rodar': typeof MotoristaRodarRoute
+  '/motorista/veiculo': typeof MotoristaVeiculoRoute
   '/motorista/vistoria': typeof MotoristaVistoriaRoute
   '/oficina/agenda': typeof OficinaAgendaRoute
   '/oficina/financeiro': typeof OficinaFinanceiroRoute
@@ -475,6 +482,7 @@ export interface FileRoutesByTo {
   '/motorista/orcamentos': typeof MotoristaOrcamentosRoute
   '/motorista/perfil': typeof MotoristaPerfilRoute
   '/motorista/rodar': typeof MotoristaRodarRoute
+  '/motorista/veiculo': typeof MotoristaVeiculoRoute
   '/motorista/vistoria': typeof MotoristaVistoriaRoute
   '/oficina/agenda': typeof OficinaAgendaRoute
   '/oficina/financeiro': typeof OficinaFinanceiroRoute
@@ -540,6 +548,7 @@ export interface FileRoutesById {
   '/motorista/orcamentos': typeof MotoristaOrcamentosRoute
   '/motorista/perfil': typeof MotoristaPerfilRoute
   '/motorista/rodar': typeof MotoristaRodarRoute
+  '/motorista/veiculo': typeof MotoristaVeiculoRoute
   '/motorista/vistoria': typeof MotoristaVistoriaRoute
   '/oficina/agenda': typeof OficinaAgendaRoute
   '/oficina/financeiro': typeof OficinaFinanceiroRoute
@@ -606,6 +615,7 @@ export interface FileRouteTypes {
     | '/motorista/orcamentos'
     | '/motorista/perfil'
     | '/motorista/rodar'
+    | '/motorista/veiculo'
     | '/motorista/vistoria'
     | '/oficina/agenda'
     | '/oficina/financeiro'
@@ -664,6 +674,7 @@ export interface FileRouteTypes {
     | '/motorista/orcamentos'
     | '/motorista/perfil'
     | '/motorista/rodar'
+    | '/motorista/veiculo'
     | '/motorista/vistoria'
     | '/oficina/agenda'
     | '/oficina/financeiro'
@@ -728,6 +739,7 @@ export interface FileRouteTypes {
     | '/motorista/orcamentos'
     | '/motorista/perfil'
     | '/motorista/rodar'
+    | '/motorista/veiculo'
     | '/motorista/vistoria'
     | '/oficina/agenda'
     | '/oficina/financeiro'
@@ -963,6 +975,13 @@ declare module '@tanstack/react-router' {
       path: '/rodar'
       fullPath: '/motorista/rodar'
       preLoaderRoute: typeof MotoristaRodarRouteImport
+      parentRoute: typeof MotoristaRoute
+    }
+    '/motorista/veiculo': {
+      id: '/motorista/veiculo'
+      path: '/veiculo'
+      fullPath: '/motorista/veiculo'
+      preLoaderRoute: typeof MotoristaVeiculoRouteImport
       parentRoute: typeof MotoristaRoute
     }
     '/motorista/vistoria': {
@@ -1272,6 +1291,7 @@ interface MotoristaRouteChildren {
   MotoristaOrcamentosRoute: typeof MotoristaOrcamentosRoute
   MotoristaPerfilRoute: typeof MotoristaPerfilRoute
   MotoristaRodarRoute: typeof MotoristaRodarRoute
+  MotoristaVeiculoRoute: typeof MotoristaVeiculoRoute
   MotoristaVistoriaRoute: typeof MotoristaVistoriaRoute
   MotoristaIndexRoute: typeof MotoristaIndexRoute
   MotoristaAlugueisCarroIdRoute: typeof MotoristaAlugueisCarroIdRoute
@@ -1290,6 +1310,7 @@ const MotoristaRouteChildren: MotoristaRouteChildren = {
   MotoristaOrcamentosRoute: MotoristaOrcamentosRoute,
   MotoristaPerfilRoute: MotoristaPerfilRoute,
   MotoristaRodarRoute: MotoristaRodarRoute,
+  MotoristaVeiculoRoute: MotoristaVeiculoRoute,
   MotoristaVistoriaRoute: MotoristaVistoriaRoute,
   MotoristaIndexRoute: MotoristaIndexRoute,
   MotoristaAlugueisCarroIdRoute: MotoristaAlugueisCarroIdRoute,

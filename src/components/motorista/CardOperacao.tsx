@@ -8,7 +8,7 @@ export function CardOperacao() {
   return (
     <Link to="/motorista/operacao" className="block rounded-3xl border border-border bg-card p-4 shadow-card transition-colors hover:border-primary/40">
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="font-display text-sm font-bold uppercase tracking-wider text-muted-foreground">Minha operação</h2>
+        <h2 className="font-display text-sm font-bold uppercase tracking-wider text-muted-foreground">Ganhos</h2>
         <ArrowUpRight className="h-4 w-4 text-primary" />
       </div>
 

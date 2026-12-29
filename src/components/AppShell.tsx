@@ -10,11 +10,14 @@ export function AppShell({
   tabs,
   children,
   right,
+  abaAtiva,
 }: {
   title: string;
   tabs: Tab[];
   children: ReactNode;
   right?: ReactNode;
+  /** Caminho da aba acesa, decidido pelo perfil (null: nenhuma). Sem ele, vale o prefixo da rota. */
+  abaAtiva?: string | null;
 }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
@@ -45,7 +48,10 @@ export function AppShell({
             // para a aba "Início" (/perfil) não acender junto com as outras.
             const casa = (to: string) =>
               pathname === to || (to !== "/" && pathname.startsWith(to + "/"));
-            const active = casa(t.to) && !tabs.some((o) => o.to.length > t.to.length && casa(o.to));
+            const active =
+              abaAtiva !== undefined
+                ? t.to === abaAtiva
+                : casa(t.to) && !tabs.some((o) => o.to.length > t.to.length && casa(o.to));
             const Icon = t.icon;
             return (
               <li key={t.to}>
