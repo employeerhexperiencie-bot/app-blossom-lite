@@ -26,6 +26,21 @@ const abasOutroPerfil: Tab[] = [
   { to: "/loja/perfil", label: "Perfil", icon: Circle },
 ];
 
+function montar(caminho: string, tabs: Tab[], extra: Record<string, unknown>) {
+  const root = createRootRoute({
+    component: () => (
+      <AppShell title="Teste" tabs={tabs} {...extra}>
+        <div />
+      </AppShell>
+    ),
+  });
+  const router = createRouter({
+    routeTree: root,
+    history: createMemoryHistory({ initialEntries: [caminho] }),
+  });
+  render(<RouterProvider router={router} />);
+}
+
 async function abaAcesaEm(caminho: string, tabs: Tab[], usarMapa: boolean) {
   const root = createRootRoute({
     component: () => (
@@ -72,5 +87,33 @@ describe("AppShell", () => {
 
   it("outro perfil sem a propriedade nova: rota sem aba própria acende a Início, como antes", async () => {
     expect(await abaAcesaEm("/loja/catalogo", abasOutroPerfil, false)).toEqual(["Início"]);
+  });
+});
+
+// T1.1 — rótulos das abas com 12 px só no motorista; os outros perfis ficam com 11 px.
+describe("AppShell: tamanho dos rótulos das abas", () => {
+  async function classesDasAbas() {
+    await screen.findAllByRole("link");
+    return screen.getAllByRole("link").map((l) => l.className);
+  }
+
+  it('com rotuloAbas="legivel" (motorista), todas as abas usam text-xs (12 px)', async () => {
+    montar("/motorista", abasMotorista, { rotuloAbas: "legivel" });
+    const classes = await classesDasAbas();
+    expect(classes).toHaveLength(5);
+    for (const c of classes) {
+      expect(c).toMatch(/(^|\s)text-xs(\s|$)/);
+      expect(c).not.toContain("text-[11px]");
+    }
+  });
+
+  it("sem a propriedade (outros perfis), as abas continuam com text-[11px]", async () => {
+    montar("/loja", abasOutroPerfil, {});
+    const classes = await classesDasAbas();
+    expect(classes).toHaveLength(3);
+    for (const c of classes) {
+      expect(c).toContain("text-[11px]");
+      expect(c).not.toMatch(/(^|\s)text-xs(\s|$)/);
+    }
   });
 });
