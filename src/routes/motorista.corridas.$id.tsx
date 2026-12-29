@@ -28,6 +28,8 @@ function CorridaDetalhe() {
   const iniciarViagem = useConect((s) => s.iniciarViagem);
   // A corrida pode ser um pedido de passageiro do app ou uma das corridas de exemplo.
   const corrida = pedidos.find((p) => p.id === id) ?? corridasDisponiveis.find((c) => c.id === id);
+  // Só para o aviso de simulação: diz de onde vieram os dados mostrados na tela.
+  const pedidoDoApp = pedidos.some((p) => p.id === id);
   const finalizar = useConect((s) => s.finalizarCorrida);
   const cancelar = useConect((s) => s.cancelarCorrida);
   const [fase, setFase] = useState<Fase>("a-caminho");
@@ -50,6 +52,10 @@ function CorridaDetalhe() {
   if (fase === "finalizada") {
     return (
       <PageSection>
+        <SeloSimulacao
+          className="mb-3"
+          detalhe="pagamento e ganhos simulados: nenhum valor foi cobrado do passageiro nem pago a você de verdade."
+        />
         <div className="rounded-2xl border border-success/40 bg-success/10 p-6 text-center">
           <div className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-success/20 text-success">
             <CheckCircle2 className="h-7 w-7" />
@@ -91,7 +97,11 @@ function CorridaDetalhe() {
       <PageSection className="pt-0">
         <SeloSimulacao
           className="mb-3"
-          detalhe="corrida de demonstração: passageiro, trajeto e valor são de exemplo. Ligar e Segurança estão indisponíveis no protótipo."
+          detalhe={
+            pedidoDoApp
+              ? "pedido feito no perfil passageiro deste protótipo: origem, destino e nome foram informados por quem usa o app. Distância, tempo e valor são estimativas simuladas, e nenhum passageiro real foi chamado. Ligar e Segurança estão indisponíveis no protótipo."
+              : "corrida fixa de demonstração: passageiro, trajeto e valor são dados de exemplo. Ligar e Segurança estão indisponíveis no protótipo."
+          }
         />
         <div className="rounded-2xl border border-border bg-card p-4 shadow-card">
           <div className="flex items-center justify-between">
