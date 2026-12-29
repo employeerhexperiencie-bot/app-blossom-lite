@@ -117,10 +117,11 @@ describe("check-in no celular", () => {
     const b = botaoPrincipal();
     expect(b.className).toMatch(/(^|\s)h-12(\s|$)/);
     const rodape = b.parentElement!;
-    expect(rodape.className).toMatch(/(^|\s)sticky(\s|$)/);
-    expect(rodape.className).toContain("bottom-0");
+    // Preso ao rodapé só no celular (até 640 px); em telas maiores, no fluxo normal.
+    expect(rodape.className).toMatch(/(^|\s)celular:sticky(\s|$)/);
+    expect(rodape.className).toContain("celular:bottom-0");
     expect(rodape.className).toContain("env(safe-area-inset-bottom)");
-    expect(rodape.className).toContain("lg:static");
+    expect(rodape.className).not.toMatch(/(^|\s)sticky(\s|$)/);
   });
 
   it("o progresso parcial fica guardado ao sair e voltar", async () => {

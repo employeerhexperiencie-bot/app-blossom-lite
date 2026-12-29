@@ -23,8 +23,8 @@ export function AppShell({
   /** Tamanho dos rótulos das abas: "padrao" (11 px, como antes) ou "legivel" (12 px). */
   rotuloAbas?: "padrao" | "legivel";
   /**
-   * Operação em tela cheia (Etapa 2): no celular (abaixo de 1024 px) esconde o cabeçalho e as abas.
-   * No desktop a tela continua com eles. Sem a propriedade, nada muda.
+   * Operação em tela cheia (Etapa 2): no celular (até 640 px) esconde o cabeçalho e as abas.
+   * Em telas maiores (tablet e desktop) eles continuam. Sem a propriedade, nada muda.
    */
   telaCheiaNoCelular?: boolean;
 }) {
@@ -34,7 +34,7 @@ export function AppShell({
     <div className="mx-auto flex min-h-screen w-full max-w-screen-sm flex-col bg-background">
       <header
         className={`sticky top-0 z-30 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border-b border-border bg-background/80 px-5 py-3.5 backdrop-blur-xl${
-          telaCheiaNoCelular ? " max-lg:hidden" : ""
+          telaCheiaNoCelular ? " celular:hidden" : ""
         }`}
       >
         <BrandMark size={30} />
@@ -51,7 +51,7 @@ export function AppShell({
 
       <main
         className={`flex-1 pb-24${
-          telaCheiaNoCelular ? " max-lg:pb-0 max-lg:pt-[env(safe-area-inset-top)]" : ""
+          telaCheiaNoCelular ? " celular:pb-0 celular:pt-[env(safe-area-inset-top)]" : ""
         }`}
       >
         {children}
@@ -59,7 +59,7 @@ export function AppShell({
 
       <nav
         className={`fixed bottom-0 left-1/2 z-40 w-full max-w-screen-sm -translate-x-1/2 border-t border-border bg-card/95 backdrop-blur-xl${
-          telaCheiaNoCelular ? " max-lg:hidden" : ""
+          telaCheiaNoCelular ? " celular:hidden" : ""
         }`}
       >
         <ul

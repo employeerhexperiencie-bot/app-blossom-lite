@@ -172,15 +172,15 @@ describe("AppShell: tela cheia no celular", () => {
     return { header, nav, main };
   }
 
-  it("com telaCheiaNoCelular, cabeçalho e abas somem abaixo de 1024 px e o conteúdo perde a folga das abas", async () => {
+  it("com telaCheiaNoCelular, cabeçalho e abas somem até 640 px e o conteúdo perde a folga das abas", async () => {
     montar("/motorista/checkin", abasMotorista, { telaCheiaNoCelular: true });
     await screen.findAllByRole("link");
     const { header, nav, main } = partes();
-    expect(header.className).toMatch(/(^|\s)max-lg:hidden(\s|$)/);
-    expect(nav.className).toMatch(/(^|\s)max-lg:hidden(\s|$)/);
-    expect(main.className).toContain("max-lg:pb-0");
-    expect(main.className).toContain("max-lg:pt-[env(safe-area-inset-top)]");
-    // No desktop continuam lá: nada usa "hidden" sem o prefixo do celular.
+    expect(header.className).toMatch(/(^|\s)celular:hidden(\s|$)/);
+    expect(nav.className).toMatch(/(^|\s)celular:hidden(\s|$)/);
+    expect(main.className).toContain("celular:pb-0");
+    expect(main.className).toContain("celular:pt-[env(safe-area-inset-top)]");
+    // Acima de 640 px continuam lá: nada usa "hidden" sem o prefixo do celular.
     expect(header.className).not.toMatch(/(^|\s)hidden(\s|$)/);
     expect(nav.className).not.toMatch(/(^|\s)hidden(\s|$)/);
   });
@@ -202,7 +202,7 @@ describe("AppShell: tela cheia no celular", () => {
     montar("/motorista", abasMotorista, { telaCheiaNoCelular: false });
     await screen.findAllByRole("link");
     expect(partes().main.className).toBe("flex-1 pb-24");
-    expect(partes().nav.className).not.toContain("max-lg");
+    expect(partes().nav.className).not.toContain("celular:");
   });
 
   it.each(outrosPerfis)("%s: o layout não usa a tela cheia", (perfil) => {
@@ -213,5 +213,13 @@ describe("AppShell: tela cheia no celular", () => {
   it("motorista: o layout decide a tela cheia pelo mapa de áreas", () => {
     const fonte = readFileSync(join(pasta, "motorista.tsx"), "utf8");
     expect(fonte).toContain("telaCheiaNoCelular={telaCheiaMotorista(pathname)}");
+  });
+});
+
+// Ajuste de tablets — a faixa "celular" é até 640 px, inclusive (Etapa 2, seção 8).
+describe("faixa celular do CSS", () => {
+  it("styles.css define a variante celular como max-width: 640px", () => {
+    const css = readFileSync(join(process.cwd(), "src", "styles.css"), "utf8");
+    expect(css).toContain("@custom-variant celular (@media (max-width: 640px));");
   });
 });

@@ -173,9 +173,9 @@ function Checkin() {
       </PageSection>
 
       {checkin?.iaStatus === "pendente" && (
-        // No celular o botão principal fica preso ao rodapé, ao alcance do polegar e acima da
-        // área segura do aparelho. No desktop ele volta ao fluxo normal, acima das abas.
-        <div className="sticky bottom-0 z-10 border-t border-border bg-background/95 px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] backdrop-blur lg:static lg:border-0 lg:bg-transparent lg:pt-0 lg:pb-5 lg:backdrop-blur-none">
+        // No celular (até 640 px) o botão principal fica preso ao rodapé, ao alcance do polegar e
+        // acima da área segura do aparelho. Em telas maiores fica no fluxo normal, acima das abas.
+        <div className="px-5 pb-5 celular:sticky celular:bottom-0 celular:z-10 celular:border-t celular:border-border celular:bg-background/95 celular:pt-3 celular:pb-[max(1.25rem,env(safe-area-inset-bottom))] celular:backdrop-blur">
           <Button
             onClick={finalizar}
             disabled={!completo || kmInvalido || desktop}
