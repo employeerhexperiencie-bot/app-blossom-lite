@@ -159,3 +159,59 @@ describe("AppShell: perfis e tamanho dos rótulos", () => {
     expect(fonte).toContain('rotuloAbas="legivel"');
   });
 });
+
+// T4-A — tela cheia no celular: só com a propriedade nova; os outros perfis ficam como antes.
+describe("AppShell: tela cheia no celular", () => {
+  const pasta = join(process.cwd(), "src", "routes");
+  const outrosPerfis = ["proprietario", "oficina", "loja", "passageiro", "admin"];
+
+  function partes() {
+    const header = document.querySelector("header")!;
+    const nav = document.querySelector("nav")!;
+    const main = document.querySelector("main")!;
+    return { header, nav, main };
+  }
+
+  it("com telaCheiaNoCelular, cabeçalho e abas somem abaixo de 1024 px e o conteúdo perde a folga das abas", async () => {
+    montar("/motorista/checkin", abasMotorista, { telaCheiaNoCelular: true });
+    await screen.findAllByRole("link");
+    const { header, nav, main } = partes();
+    expect(header.className).toMatch(/(^|\s)max-lg:hidden(\s|$)/);
+    expect(nav.className).toMatch(/(^|\s)max-lg:hidden(\s|$)/);
+    expect(main.className).toContain("max-lg:pb-0");
+    expect(main.className).toContain("max-lg:pt-[env(safe-area-inset-top)]");
+    // No desktop continuam lá: nada usa "hidden" sem o prefixo do celular.
+    expect(header.className).not.toMatch(/(^|\s)hidden(\s|$)/);
+    expect(nav.className).not.toMatch(/(^|\s)hidden(\s|$)/);
+  });
+
+  it("sem a propriedade, as classes são exatamente as de antes", async () => {
+    montar("/loja", abasOutroPerfil, {});
+    await screen.findAllByRole("link");
+    const { header, nav, main } = partes();
+    expect(header.className).toBe(
+      "sticky top-0 z-30 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border-b border-border bg-background/80 px-5 py-3.5 backdrop-blur-xl",
+    );
+    expect(nav.className).toBe(
+      "fixed bottom-0 left-1/2 z-40 w-full max-w-screen-sm -translate-x-1/2 border-t border-border bg-card/95 backdrop-blur-xl",
+    );
+    expect(main.className).toBe("flex-1 pb-24");
+  });
+
+  it("com telaCheiaNoCelular={false}, também igual a antes", async () => {
+    montar("/motorista", abasMotorista, { telaCheiaNoCelular: false });
+    await screen.findAllByRole("link");
+    expect(partes().main.className).toBe("flex-1 pb-24");
+    expect(partes().nav.className).not.toContain("max-lg");
+  });
+
+  it.each(outrosPerfis)("%s: o layout não usa a tela cheia", (perfil) => {
+    const fonte = readFileSync(join(pasta, `${perfil}.tsx`), "utf8");
+    expect(fonte).not.toContain("telaCheia");
+  });
+
+  it("motorista: o layout decide a tela cheia pelo mapa de áreas", () => {
+    const fonte = readFileSync(join(pasta, "motorista.tsx"), "utf8");
+    expect(fonte).toContain("telaCheiaNoCelular={telaCheiaMotorista(pathname)}");
+  });
+});

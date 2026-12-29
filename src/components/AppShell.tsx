@@ -12,6 +12,7 @@ export function AppShell({
   right,
   abaAtiva,
   rotuloAbas = "padrao",
+  telaCheiaNoCelular = false,
 }: {
   title: string;
   tabs: Tab[];
@@ -21,12 +22,21 @@ export function AppShell({
   abaAtiva?: string | null;
   /** Tamanho dos rótulos das abas: "padrao" (11 px, como antes) ou "legivel" (12 px). */
   rotuloAbas?: "padrao" | "legivel";
+  /**
+   * Operação em tela cheia (Etapa 2): no celular (abaixo de 1024 px) esconde o cabeçalho e as abas.
+   * No desktop a tela continua com eles. Sem a propriedade, nada muda.
+   */
+  telaCheiaNoCelular?: boolean;
 }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   return (
     <div className="mx-auto flex min-h-screen w-full max-w-screen-sm flex-col bg-background">
-      <header className="sticky top-0 z-30 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border-b border-border bg-background/80 px-5 py-3.5 backdrop-blur-xl">
+      <header
+        className={`sticky top-0 z-30 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border-b border-border bg-background/80 px-5 py-3.5 backdrop-blur-xl${
+          telaCheiaNoCelular ? " max-lg:hidden" : ""
+        }`}
+      >
         <BrandMark size={30} />
         <div className="min-w-0">
           <div className="text-[9px] font-bold uppercase tracking-[0.22em] text-primary/80">
@@ -39,9 +49,19 @@ export function AppShell({
         {right}
       </header>
 
-      <main className="flex-1 pb-24">{children}</main>
+      <main
+        className={`flex-1 pb-24${
+          telaCheiaNoCelular ? " max-lg:pb-0 max-lg:pt-[env(safe-area-inset-top)]" : ""
+        }`}
+      >
+        {children}
+      </main>
 
-      <nav className="fixed bottom-0 left-1/2 z-40 w-full max-w-screen-sm -translate-x-1/2 border-t border-border bg-card/95 backdrop-blur-xl">
+      <nav
+        className={`fixed bottom-0 left-1/2 z-40 w-full max-w-screen-sm -translate-x-1/2 border-t border-border bg-card/95 backdrop-blur-xl${
+          telaCheiaNoCelular ? " max-lg:hidden" : ""
+        }`}
+      >
         <ul
           className="grid"
           style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}

@@ -6,9 +6,10 @@ export type AreaMotorista = "inicio" | "rodar" | "veiculo" | "clube" | "perfil";
 
 // Classificação de cada rota do motorista:
 // - { area }: a rota mostra a navegação principal e acende essa aba;
-// - { telaCheia: true, area }: a rota não mostra a navegação principal
-//   (a área continua registrada para quando a tela tiver voltar).
-// Nesta entrega nenhuma rota é tela cheia: todas mostram as abas.
+// - { telaCheia: true, area }: no celular, a rota não mostra o cabeçalho nem a
+//   navegação principal (operação em tela cheia, Etapa 2); a área continua
+//   registrada para o voltar. No desktop a tela continua com as abas.
+// T4-A: só o check-in é tela cheia.
 export type ClassificacaoRota =
   { area: AreaMotorista; telaCheia?: false } | { area: AreaMotorista; telaCheia: true };
 
@@ -19,7 +20,7 @@ export const CLASSIFICACAO_ROTAS_MOTORISTA: Record<string, ClassificacaoRota> = 
   "/motorista/rodar": { area: "rodar" },
   "/motorista/corridas": { area: "rodar" },
   "/motorista/corridas/$id": { area: "rodar" },
-  "/motorista/checkin": { area: "rodar" },
+  "/motorista/checkin": { area: "rodar", telaCheia: true }, // AR3: mora na Rodar
   "/motorista/veiculo": { area: "veiculo" },
   "/motorista/vistoria": { area: "veiculo" },
   "/motorista/orcamentos": { area: "veiculo" },
@@ -72,4 +73,9 @@ export function abaAtivaMotorista(pathname: string): string | null {
 export function destinoSemOrigem(pathname: string): string {
   const classificacao = classificarRota(pathname);
   return classificacao ? ROTA_DA_AREA[classificacao.area] : ROTA_DA_AREA.inicio;
+}
+
+/** A rota é uma operação em tela cheia (sem cabeçalho nem abas no celular)? Rota fora do mapa: não. */
+export function telaCheiaMotorista(pathname: string): boolean {
+  return classificarRota(pathname)?.telaCheia === true;
 }
