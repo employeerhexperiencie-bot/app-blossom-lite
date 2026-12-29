@@ -10,6 +10,7 @@ import {
   useRouterState,
 } from "@tanstack/react-router";
 import type { ComponentType } from "react";
+import { renderToString } from "react-dom/server";
 import { Route } from "@/routes/motorista.checkin";
 import { useConect } from "@/lib/store";
 import { useProprietario } from "@/lib/store-proprietario";
@@ -214,5 +215,34 @@ describe.each([641, 1023, 1024, 1280])("check-in bloqueado fora do celular (%i p
       fireEvent.click(screen.getByRole("button", { name: "Voltar" }));
     });
     await waitFor(() => expect(screen.getByTestId("rota")).toHaveTextContent(/^\/motorista$/));
+  });
+});
+
+// HTML do servidor (antes de o navegador ler a largura): tudo bloqueado e sem o aviso,
+// para um celular não ver "feito só pelo celular" enquanto a página carrega.
+describe.each([360, 640, 641, 1024])("check-in no HTML do servidor (%i px)", (largura) => {
+  beforeEach(() => {
+    simularLargura(largura);
+  });
+
+  it("sai com os passos e o envio bloqueados e sem o aviso", async () => {
+    function Tela() {
+      return <Checkin />;
+    }
+    const router = createRouter({
+      routeTree: createRootRoute({ component: Tela }),
+      history: createMemoryHistory({ initialEntries: ["/motorista/checkin"] }),
+    });
+    await router.load();
+    const html = renderToString(<RouterProvider router={router} />);
+    const caixa = document.createElement("div");
+    caixa.innerHTML = html;
+    expect(caixa.textContent).toContain("Check-in do dia");
+    expect(caixa.textContent).not.toContain("só pelo celular");
+    const passos = [...caixa.querySelectorAll("button")].filter((b) =>
+      /Selfie|Foto/.test(b.textContent ?? ""),
+    );
+    expect(passos).toHaveLength(4);
+    for (const b of passos) expect(b.disabled).toBe(true);
   });
 });

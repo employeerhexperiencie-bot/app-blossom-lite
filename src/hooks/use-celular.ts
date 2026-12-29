@@ -23,3 +23,17 @@ export function useEhCelular(): boolean {
     () => false,
   );
 }
+
+const nada = () => () => {};
+
+/**
+ * false no servidor e durante a hidratação; true depois que o navegador já leu a largura real.
+ * Serve para não mostrar avisos que dependem da largura antes de ela ser conhecida.
+ */
+export function useLarguraConfirmada(): boolean {
+  return useSyncExternalStore(
+    nada,
+    () => true,
+    () => false,
+  );
+}

@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { MOTORISTA_LOGADO_ID } from "@/lib/mock-proprietario";
 import { useCarro, useProprietario } from "@/lib/store-proprietario";
 import { BotaoVoltar } from "@/components/motorista/BotaoVoltar";
-import { useEhCelular } from "@/hooks/use-celular";
+import { useEhCelular, useLarguraConfirmada } from "@/hooks/use-celular";
 
 export const Route = createFileRoute("/motorista/checkin")({
   head: () => ({ meta: [{ title: "Check-in diário — Motorista | TCHI LÉVA" }] }),
@@ -32,6 +32,9 @@ function Checkin() {
   // D12: o check-in é exclusivo do celular (até 640 px). Tablet e desktop só consultam:
   // o tablet não tem regra própria aprovada e, até ter, também fica bloqueado.
   const bloqueado = !useEhCelular();
+  // O aviso só aparece com a largura já lida: no servidor e na hidratação o check-in fica
+  // bloqueado, mas um celular não deve ver "feito só pelo celular" nesse instante.
+  const larguraConfirmada = useLarguraConfirmada();
   // Com carro alugado pelo app, o km do painel informado no check-in atualiza o Passaporte do carro do dono.
   const contratoAtivo = useProprietario((s) =>
     s.contratos.find((c) => c.motoristaId === MOTORISTA_LOGADO_ID && c.status === "ativo"),
@@ -80,7 +83,7 @@ function Checkin() {
             </div>
           </div>
         </div>
-        {bloqueado && (
+        {bloqueado && larguraConfirmada && (
           <div className="mt-3 flex items-center gap-3 rounded-2xl border border-primary/30 bg-primary/5 p-4">
             <Smartphone aria-hidden="true" className="h-5 w-5 shrink-0 text-primary" />
             <p className="text-sm">
