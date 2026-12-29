@@ -1,0 +1,48 @@
+
+360px normal: cartão 320x254 grade2x2=true transbordo=false
+  Lucro estimado: 12px 1 linha(s) folga 15.4px | sobrepõe=false corte rótulo=false valor=R$ 110,70 16px corte=false
+  Gastos estimados: 12px 1 linha(s) folga 1px | sobrepõe=false corte rótulo=false valor=R$ 211,40 16px corte=false
+  Cashback: 12px 1 linha(s) folga 46px | sobrepõe=false corte rótulo=false valor=R$ 34,60 16px corte=false
+  Economia na taxa: 12px 1 linha(s) folga 4px | sobrepõe=false corte rótulo=false valor=R$ 3,00 16px corte=false
+
+360px A110: cartão 316x314 grade2x2=true transbordo=false
+  Lucro estimado: 13.2px 2 linha(s) folga -0.8px | sobrepõe=false corte rótulo=false valor=R$ 110,70 17.6px corte=false
+  Gastos estimados: 13.2px 2 linha(s) folga -16.6px | sobrepõe=false corte rótulo=false valor=R$ 211,40 17.6px corte=false
+  Cashback: 13.2px 1 linha(s) folga 32.7px | sobrepõe=false corte rótulo=false valor=R$ 34,60 17.6px corte=false
+  Economia na taxa: 13.2px 2 linha(s) folga -13.4px | sobrepõe=false corte rótulo=false valor=R$ 3,00 17.6px corte=false
+
+360px A125: cartão 310x387 grade2x2=true transbordo=false
+  Lucro estimado: 15px 2 linha(s) folga -25.5px | sobrepõe=false corte rótulo=false valor=R$ 110,70 20px corte=false
+  Gastos estimados: 15px 2 linha(s) folga -43.4px | sobrepõe=false corte rótulo=false valor=R$ 211,40 20px corte=false
+  Cashback: 15px 1 linha(s) folga 12.7px | sobrepõe=false corte rótulo=false valor=R$ 34,60 20px corte=false
+  Economia na taxa: 15px 2 linha(s) folga -39.8px | sobrepõe=false corte rótulo=false valor=R$ 3,00 20px corte=false
+
+360px B110: cartão 320x302 grade2x2=true transbordo=false
+  Lucro estimado: 13.2px 1 linha(s) folga 7px | sobrepõe=false corte rótulo=false valor=R$ 110,70 17.6px corte=false
+  Gastos estimados: 13.2px 2 linha(s) folga -8.8px | sobrepõe=false corte rótulo=false valor=R$ 211,40 17.6px corte=false
+  Cashback: 13.2px 1 linha(s) folga 40.5px | sobrepõe=false corte rótulo=false valor=R$ 34,60 17.6px corte=false
+  Economia na taxa: 13.2px 2 linha(s) folga -5.7px | sobrepõe=false corte rótulo=false valor=R$ 3,00 17.6px corte=false
+
+360px B125: cartão 320x327 grade2x2=true transbordo=false
+  Lucro estimado: 15px 2 linha(s) folga -6px | sobrepõe=false corte rótulo=false valor=R$ 110,70 20px corte=false
+  Gastos estimados: 15px 2 linha(s) folga -23.9px | sobrepõe=false corte rótulo=false valor=R$ 211,40 20px corte=false
+  Cashback: 15px 1 linha(s) folga 32.2px | sobrepõe=false corte rótulo=false valor=R$ 34,60 20px corte=false
+  Economia na taxa: 15px 2 linha(s) folga -20.3px | sobrepõe=false corte rótulo=false valor=R$ 3,00 20px corte=false
+
+375px normal: cartão 335x254 grade2x2=true transbordo=false
+  Lucro estimado: 12px 1 linha(s) folga 23.4px | sobrepõe=false corte rótulo=false valor=R$ 110,70 16px corte=false
+  Gastos estimados: 12px 1 linha(s) folga 9px | sobrepõe=false corte rótulo=false valor=R$ 211,40 16px corte=false
+  Cashback: 12px 1 linha(s) folga 54px | sobrepõe=false corte rótulo=false valor=R$ 34,60 16px corte=false
+  Economia na taxa: 12px 1 linha(s) folga 12px | sobrepõe=false corte rótulo=false valor=R$ 3,00 16px corte=false
+
+390px normal: cartão 350x254 grade2x2=true transbordo=false
+  Lucro estimado: 12px 1 linha(s) folga 30.4px | sobrepõe=false corte rótulo=false valor=R$ 110,70 16px corte=false
+  Gastos estimados: 12px 1 linha(s) folga 16px | sobrepõe=false corte rótulo=false valor=R$ 211,40 16px corte=false
+  Cashback: 12px 1 linha(s) folga 61px | sobrepõe=false corte rótulo=false valor=R$ 34,60 16px corte=false
+  Economia na taxa: 12px 1 linha(s) folga 19px | sobrepõe=false corte rótulo=false valor=R$ 3,00 16px corte=false
+
+1280px normal: cartão 600x238 grade2x2=true transbordo=false
+  Lucro estimado: 12px 1 linha(s) folga 126.5px | sobrepõe=false corte rótulo=false valor=R$ 110,70 16px corte=false
+  Gastos estimados: 12px 1 linha(s) folga 111.1px | sobrepõe=false corte rótulo=false valor=R$ 211,40 16px corte=false
+  Cashback: 12px 1 linha(s) folga 168.5px | sobrepõe=false corte rótulo=false valor=R$ 34,60 16px corte=false
+  Economia na taxa: 12px 1 linha(s) folga 114.2px | sobrepõe=false corte rótulo=false valor=R$ 3,00 16px corte=false
