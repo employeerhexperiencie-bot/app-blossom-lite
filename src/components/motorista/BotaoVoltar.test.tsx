@@ -143,6 +143,7 @@ describe("BotaoVoltar: onde aparece (CA7)", () => {
     "motorista.vistoria.tsx",
     "motorista.jornada.tsx",
     "motorista.beneficios.index.tsx",
+    "motorista.checkin.tsx", // T4-A
   ];
   const comFoto = ["motorista.alugueis.$carroId.tsx", "motorista.beneficios.$parceiroId.tsx"];
 
@@ -158,7 +159,7 @@ describe("BotaoVoltar: onde aparece (CA7)", () => {
     expect(u[0]).toContain('variante="foto"');
   });
 
-  it("nenhuma outra tela usa o voltar (abas, Check-in, Corrida, lista de Corridas, outros perfis)", () => {
+  it("nenhuma outra tela usa o voltar (abas, Corrida, lista de Corridas, outros perfis)", () => {
     const esperadas = new Set([...comTexto, ...comFoto]);
     const outras = readdirSync(rotas).filter(
       (a) => a.endsWith(".tsx") && !esperadas.has(a) && fonte(a).includes("BotaoVoltar"),
