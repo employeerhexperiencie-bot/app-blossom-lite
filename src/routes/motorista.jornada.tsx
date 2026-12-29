@@ -10,6 +10,7 @@ import { HistoricoNiveis } from "@/components/nivel/HistoricoNiveis";
 import { RitmoSemanal } from "@/components/nivel/RitmoSemanal";
 import { SimuladorProximoNivel } from "@/components/nivel/SimuladorProximoNivel";
 import { getNivel, getNivelByViagens, missoesMock, conquistasMock, progressoMock } from "@/lib/niveis";
+import { BotaoVoltar } from "@/components/motorista/BotaoVoltar";
 
 export const Route = createFileRoute("/motorista/jornada")({
   head: () => ({
@@ -27,6 +28,7 @@ function Jornada() {
   return (
     <>
       <PageSection>
+        <BotaoVoltar className="mb-2" />
         <NivelHero viagens={progressoMock.viagensTotais} />
       </PageSection>
 

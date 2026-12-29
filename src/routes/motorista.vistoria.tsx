@@ -1,9 +1,10 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, Camera } from "lucide-react";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { Camera } from "lucide-react";
 import { PageSection } from "@/components/AppShell";
 import { VistoriaForm, useSituacaoVistoria } from "@/components/proprietario/Vistoria";
 import { MOTORISTA_LOGADO_ID } from "@/lib/mock-proprietario";
 import { useCarro, useProprietario } from "@/lib/store-proprietario";
+import { BotaoVoltar } from "@/components/motorista/BotaoVoltar";
 
 export const Route = createFileRoute("/motorista/vistoria")({
   head: () => ({ meta: [{ title: "Vistoria do carro — Motorista TCHI LÉVA" }] }),
@@ -21,12 +22,7 @@ function VistoriaMotorista() {
 
   return (
     <PageSection>
-      <Link
-        to="/motorista"
-        className="inline-flex items-center gap-1 text-sm text-muted-foreground"
-      >
-        <ArrowLeft className="h-4 w-4" /> Início
-      </Link>
+      <BotaoVoltar />
       <h1 className="mt-3 font-display text-xl font-bold">Vistoria do carro</h1>
 
       {!carro ? (

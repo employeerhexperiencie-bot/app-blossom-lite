@@ -9,6 +9,7 @@ import { destaqueAtivo } from "@/lib/regras-proprietario";
 import { useCarros, useProprietario } from "@/lib/store-proprietario";
 import { useCandidatoMotorista } from "@/lib/motorista-perfil";
 import { atendeRequisitos, descreverRequisitos } from "@/lib/requisitos";
+import { BotaoVoltar } from "@/components/motorista/BotaoVoltar";
 
 export const Route = createFileRoute("/motorista/alugueis/")({
   head: () => ({ meta: [{ title: "Aluguéis — TCHI LÉVA" }] }),
@@ -43,6 +44,7 @@ function Alugueis() {
   return (
     <>
       <PageSection>
+        <BotaoVoltar className="mb-2" />
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input

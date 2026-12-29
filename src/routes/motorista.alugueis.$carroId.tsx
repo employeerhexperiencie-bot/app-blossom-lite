@@ -1,16 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
-import {
-  ArrowLeft,
-  Shield,
-  Gauge,
-  Calendar,
-  MapPin,
-  Clock,
-  Check,
-  X,
-  KeyRound,
-} from "lucide-react";
+import { Shield, Gauge, Calendar, MapPin, Clock, Check, X, KeyRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -37,6 +27,7 @@ import { useCandidatoMotorista } from "@/lib/motorista-perfil";
 import { caucaoPorNivel } from "@/lib/cobrancas";
 import { atendeRequisitos, descreverRequisitos } from "@/lib/requisitos";
 import { SeloSimulacao } from "@/components/motorista/base/SeloSimulacao";
+import { BotaoVoltar } from "@/components/motorista/BotaoVoltar";
 
 export const Route = createFileRoute("/motorista/alugueis/$carroId")({
   loader: ({ params }) => {
@@ -122,13 +113,7 @@ function CarroDetalhe() {
     <div className="pb-4">
       <div className="relative h-64">
         <img src={c.foto} alt={c.modelo} className="h-full w-full object-cover" />
-        <Link
-          to="/motorista/alugueis"
-          aria-label="Voltar para aluguéis"
-          className="absolute left-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-card/90 shadow-soft backdrop-blur"
-        >
-          <ArrowLeft aria-hidden="true" className="h-5 w-5" />
-        </Link>
+        <BotaoVoltar variante="foto" className="absolute left-4 top-4" />
       </div>
 
       <div className="px-5 pt-5">

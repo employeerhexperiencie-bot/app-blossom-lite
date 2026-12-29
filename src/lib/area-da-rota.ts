@@ -64,3 +64,12 @@ export function abaAtivaMotorista(pathname: string): string | null {
   const c = classificarRota(pathname);
   return c ? ROTA_DA_AREA[c.area] : null;
 }
+
+/**
+ * Tela principal da área da rota: destino do voltar quando não há uma tela anterior do app.
+ * Vem do mapa de áreas (T1); rota fora do mapa vai para a Início.
+ */
+export function destinoSemOrigem(pathname: string): string {
+  const classificacao = classificarRota(pathname);
+  return classificacao ? ROTA_DA_AREA[classificacao.area] : ROTA_DA_AREA.inicio;
+}
