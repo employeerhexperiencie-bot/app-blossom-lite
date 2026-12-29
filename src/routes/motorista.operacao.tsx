@@ -10,9 +10,9 @@ import { fmtData } from "@/lib/mock-proprietario";
 export const Route = createFileRoute("/motorista/operacao")({
   head: () => ({
     meta: [
-      { title: "Minha Operação — Motorista | TCHI LÉVA" },
+      { title: "Ganhos — Motorista | TCHI LÉVA" },
       { name: "description", content: "Ganhos, custos, lucro, rentabilidade e custo por quilômetro da sua operação." },
-      { property: "og:title", content: "Minha Operação — Motorista | TCHI LÉVA" },
+      { property: "og:title", content: "Ganhos — Motorista | TCHI LÉVA" },
       { property: "og:description", content: "Administre seu trabalho: quanto entra, quanto sai e quanto sobra." },
     ],
   }),

@@ -74,7 +74,7 @@ export function ResumoFimDoDia() {
           Voltar ao início
         </button>
         <Link to="/motorista/operacao" className="rounded-xl border border-border bg-muted py-2.5 text-center text-sm font-black uppercase tracking-wider">
-          Ver operação
+          Ver detalhes do dia
         </Link>
       </div>
     </div>
