@@ -3,6 +3,8 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+/* Celular: até 640 px, inclusive (Etapa 2, seção 8). Usado nas operações em tela cheia do motorista. */
+@custom-variant celular (@media (max-width: 640px));
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);

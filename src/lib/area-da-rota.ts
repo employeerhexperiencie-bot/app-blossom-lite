@@ -6,9 +6,9 @@ export type AreaMotorista = "inicio" | "rodar" | "veiculo" | "clube" | "perfil";
 
 // Classificação de cada rota do motorista:
 // - { area }: a rota mostra a navegação principal e acende essa aba;
-// - { telaCheia: true, area }: no celular, a rota não mostra o cabeçalho nem a
-//   navegação principal (operação em tela cheia, Etapa 2); a área continua
-//   registrada para o voltar. No desktop a tela continua com as abas.
+// - { telaCheia: true, area }: no celular (até 640 px), a rota não mostra o cabeçalho
+//   nem a navegação principal (operação em tela cheia, Etapa 2); a área continua
+//   registrada para o voltar. Em telas maiores (tablet e desktop) a tela continua com as abas.
 // T4-A: só o check-in é tela cheia.
 export type ClassificacaoRota =
   { area: AreaMotorista; telaCheia?: false } | { area: AreaMotorista; telaCheia: true };
