@@ -1,0 +1,14 @@
+depois2 celular motorista abas: Início=12px 78x62 | Rodar=12px 78x62 | Veículo=12px 78x62 | Clube=12px 78x62 | Perfil=12px 78x62
+depois2 celular cartão Ganhos alvo=350x254: Ganhos=14px | Lucro estimado=12px | R$ 110,70=16px | Gastos estimados=12px | R$ 211,40=16px | Cashback=12px | R$ 34,60=16px | Economia na taxa=12px | R$ 3,00=16px | Margem de=12px | 39=12px | % · custo por km=12px | R$ 1,26=12px | · lucro por hora=12px | R$ 14,76=12px
+depois2 celular proprietario abas: Início=11px 78x63 | Frota=11px 78x63 | Contratos=11px 78x63 | Financeiro=11px 78x63 | Perfil=11px 78x63
+depois2 celular oficina abas: Hoje=11px 78x63 | Agenda=11px 78x63 | Serviços=11px 78x63 | Financeiro=11px 78x63 | Perfil=11px 78x63
+depois2 celular loja abas: Home=11px 78x63 | Negócio=11px 78x63 | Catálogo=11px 78x63 | Estoque=11px 78x63 | Pedidos=11px 78x63
+depois2 celular passageiro abas: Início=11px 98x63 | Cashback=11px 98x63 | Lojas=11px 98x63 | Perfil=11px 98x63
+depois2 celular admin abas: KPIs=11px 98x63 | Moderação=11px 98x63 | Financeiro=11px 98x63 | Parceiros=11px 98x63
+depois2 desktop motorista abas: Início=12px 128x62 | Rodar=12px 128x62 | Veículo=12px 128x62 | Clube=12px 128x62 | Perfil=12px 128x62
+depois2 desktop cartão Ganhos alvo=600x238: Ganhos=14px | Lucro estimado=12px | R$ 110,70=16px | Gastos estimados=12px | R$ 211,40=16px | Cashback=12px | R$ 34,60=16px | Economia na taxa=12px | R$ 3,00=16px | Margem de=12px | 39=12px | % · custo por km=12px | R$ 1,26=12px | · lucro por hora=12px | R$ 14,76=12px
+depois2 desktop proprietario abas: Início=11px 128x63 | Frota=11px 128x63 | Contratos=11px 128x63 | Financeiro=11px 128x63 | Perfil=11px 128x63
+depois2 desktop oficina abas: Hoje=11px 128x63 | Agenda=11px 128x63 | Serviços=11px 128x63 | Financeiro=11px 128x63 | Perfil=11px 128x63
+depois2 desktop loja abas: Home=11px 128x63 | Negócio=11px 128x63 | Catálogo=11px 128x63 | Estoque=11px 128x63 | Pedidos=11px 128x63
+depois2 desktop passageiro abas: Início=11px 160x63 | Cashback=11px 160x63 | Lojas=11px 160x63 | Perfil=11px 160x63
+depois2 desktop admin abas: KPIs=11px 160x63 | Moderação=11px 160x63 | Financeiro=11px 160x63 | Parceiros=11px 160x63

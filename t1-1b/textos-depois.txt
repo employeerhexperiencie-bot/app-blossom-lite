@@ -1,0 +1,4 @@
+360 {"texto":"Ganhos|Lucro estimado|R$ 110,70|Gastos estimados|R$ 211,40|Cashback|R$ 34,60|Economia na taxa|R$ 3,00|Margem de|39|% · custo por km|R$ 1,26|· lucro por hora|R$ 14,76","min":12,"alvo":"320x254","href":"/motorista/operacao"}
+375 {"texto":"Ganhos|Lucro estimado|R$ 110,70|Gastos estimados|R$ 211,40|Cashback|R$ 34,60|Economia na taxa|R$ 3,00|Margem de|39|% · custo por km|R$ 1,26|· lucro por hora|R$ 14,76","min":12,"alvo":"335x254","href":"/motorista/operacao"}
+390 {"texto":"Ganhos|Lucro estimado|R$ 110,70|Gastos estimados|R$ 211,40|Cashback|R$ 34,60|Economia na taxa|R$ 3,00|Margem de|39|% · custo por km|R$ 1,26|· lucro por hora|R$ 14,76","min":12,"alvo":"350x254","href":"/motorista/operacao"}
+1280 {"texto":"Ganhos|Lucro estimado|R$ 110,70|Gastos estimados|R$ 211,40|Cashback|R$ 34,60|Economia na taxa|R$ 3,00|Margem de|39|% · custo por km|R$ 1,26|· lucro por hora|R$ 14,76","min":12,"alvo":"600x238","href":"/motorista/operacao"}
