@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { MOTORISTA_LOGADO_ID } from "@/lib/mock-proprietario";
 import { useCarro, useProprietario } from "@/lib/store-proprietario";
 import { BotaoVoltar } from "@/components/motorista/BotaoVoltar";
-import { useEhDesktop } from "@/hooks/use-desktop";
+import { useEhCelular } from "@/hooks/use-celular";
 
 export const Route = createFileRoute("/motorista/checkin")({
   head: () => ({ meta: [{ title: "Check-in diário — Motorista | TCHI LÉVA" }] }),
@@ -29,8 +29,9 @@ function Checkin() {
   const iniciar = useConect((s) => s.iniciarCheckin);
   const marcar = useConect((s) => s.marcarFoto);
   const finalizarCheckin = useConect((s) => s.finalizarCheckin);
-  // D12: o check-in é exclusivo do celular. No desktop a tela fica só para consulta.
-  const desktop = useEhDesktop();
+  // D12: o check-in é exclusivo do celular (até 640 px). Tablet e desktop só consultam:
+  // o tablet não tem regra própria aprovada e, até ter, também fica bloqueado.
+  const bloqueado = !useEhCelular();
   // Com carro alugado pelo app, o km do painel informado no check-in atualiza o Passaporte do carro do dono.
   const contratoAtivo = useProprietario((s) =>
     s.contratos.find((c) => c.motoristaId === MOTORISTA_LOGADO_ID && c.status === "ativo"),
@@ -79,7 +80,7 @@ function Checkin() {
             </div>
           </div>
         </div>
-        {desktop && (
+        {bloqueado && (
           <div className="mt-3 flex items-center gap-3 rounded-2xl border border-primary/30 bg-primary/5 p-4">
             <Smartphone aria-hidden="true" className="h-5 w-5 shrink-0 text-primary" />
             <p className="text-sm">
@@ -97,12 +98,12 @@ function Checkin() {
               <button
                 key={p.key}
                 onClick={() => marcar(p.key)}
-                disabled={feito || checkin?.iaStatus === "analisando" || valido || desktop}
+                disabled={feito || checkin?.iaStatus === "analisando" || valido || bloqueado}
                 className={`grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border p-4 text-left shadow-card transition-all ${
                   feito
                     ? "border-success/40 bg-success/5"
                     : "border-border bg-card hover:border-primary/40"
-                }${desktop ? " opacity-60" : ""}`}
+                }${bloqueado ? " opacity-60" : ""}`}
               >
                 <div
                   className={`grid h-11 w-11 place-items-center rounded-xl ${feito ? "bg-success/15 text-success" : "bg-accent text-accent-foreground"}`}
@@ -156,7 +157,7 @@ function Checkin() {
               inputMode="numeric"
               value={km}
               onChange={(e) => setKm(e.target.value)}
-              disabled={desktop}
+              disabled={bloqueado}
               placeholder={`Último registrado: ${carroAlugado.km.toLocaleString("pt-BR")} km`}
             />
             {kmInvalido ? (
@@ -178,7 +179,7 @@ function Checkin() {
         <div className="px-5 pb-5 celular:sticky celular:bottom-0 celular:z-10 celular:border-t celular:border-border celular:bg-background/95 celular:pt-3 celular:pb-[max(1.25rem,env(safe-area-inset-bottom))] celular:backdrop-blur">
           <Button
             onClick={finalizar}
-            disabled={!completo || kmInvalido || desktop}
+            disabled={!completo || kmInvalido || bloqueado}
             size="lg"
             className="h-12 w-full rounded-xl gradient-primary text-primary-foreground shadow-glow"
           >

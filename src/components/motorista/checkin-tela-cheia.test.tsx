@@ -14,6 +14,7 @@ import { Route } from "@/routes/motorista.checkin";
 import { useConect } from "@/lib/store";
 import { useProprietario } from "@/lib/store-proprietario";
 import { MOTORISTA_LOGADO_ID } from "@/lib/mock-proprietario";
+import { simularLargura } from "@/test/largura";
 
 const Checkin = Route.options.component as ComponentType;
 const inicialConect = useConect.getState();
@@ -25,19 +26,6 @@ const PASSOS = [
   ["Foto traseira do carro", "Inclua a placa"],
   ["Foto interna", "Banco e painel"],
 ];
-
-/** Simula a largura da tela: desktop (≥ 1024 px) ou celular. */
-function simularTela(desktop: boolean) {
-  vi.stubGlobal(
-    "matchMedia",
-    vi.fn((query: string) => ({
-      matches: desktop && query === "(min-width: 1024px)",
-      media: query,
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-    })),
-  );
-}
 
 async function abrir(historico = ["/motorista/rodar", "/motorista/checkin"]) {
   function Tela() {
@@ -78,8 +66,11 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
-describe("check-in no celular", () => {
-  beforeEach(() => simularTela(false));
+// Celular: até 640 px, inclusive. Os limites são testados dos dois lados.
+describe.each([360, 640])("check-in no celular (%i px)", (largura) => {
+  beforeEach(() => {
+    simularLargura(largura);
+  });
 
   it("mostra os mesmos textos e os 4 passos de antes", async () => {
     await abrir();
@@ -172,8 +163,11 @@ describe("check-in no celular", () => {
   });
 });
 
-describe("check-in no desktop (D12: exclusivo do celular)", () => {
-  beforeEach(() => simularTela(true));
+// Tablet (641 a 1023 px) sem regra própria aprovada: bloqueado como o desktop (D12).
+describe.each([641, 1023, 1024, 1280])("check-in bloqueado fora do celular (%i px)", (largura) => {
+  beforeEach(() => {
+    simularLargura(largura);
+  });
 
   it("avisa que é feito pelo celular", async () => {
     await abrir();
